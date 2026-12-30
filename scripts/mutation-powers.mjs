@@ -12,9 +12,11 @@ const L = (key, data) => data ? game.i18n.format(`AMUT.Power.${key}`, data) : ga
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const api = () => game.modules.get(MODULE_ID)?.api;
 
-/** Every copy of this mutation on the actor (levels), the clicked one first if it is there. */
+const baseName = (name) => String(name ?? "").split("(")[0].trim();
+
+/** Every copy of this mutation on the actor (levels), matched on the base name as grant() counts them. */
 function copiesOf(actor, item) {
-  const all = actor?.items?.filter(i => i.type === "mutation" && i.name === item?.name) ?? [];
+  const all = actor?.items?.filter(i => i.type === "mutation" && baseName(i.name) === baseName(item?.name)) ?? [];
   return all.length ? all : [item].filter(Boolean);
 }
 const toggles = (item) => (item?.effects?.contents ?? item?.effects ?? []).filter(e => e.getFlag(MODULE_ID, "toggle"));

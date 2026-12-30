@@ -27,7 +27,7 @@ const CORE_TRAITS = { "Ethereal": "tNWrJUOArwfWXsPw", "Flight": "EO05HX7jql0g605
 
 const ch = (actor, k) => actor.system.characteristics[k] ?? { value: 0, bonus: 0 };
 const copiesOf = (actor, item) => {
-  const all = actor?.items?.filter(i => i.type === "mutation" && i.name === item?.name) ?? [];
+  const all = actor?.items?.filter(i => i.type === "mutation" && baseName(i.name) === baseName(item?.name)) ?? [];
   return all.length ? all : [item].filter(Boolean);
 };
 const doubled = (n, levels) => n * 2 ** Math.max(0, levels - 1);   // "each additional time ... the duration doubles"

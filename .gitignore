@@ -1,0 +1,18 @@
+# Built release zip (distributed via GitHub Releases)
+*.zip
+/archive/
+node_modules/
+dist/
+
+# LevelDB runtime files in compendium packs (lock and human-readable info logs).
+# The NNNNNN.log write-ahead logs are part of the database and stay tracked.
+packs/**/LOCK
+packs/**/LOG
+packs/**/LOG.old
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

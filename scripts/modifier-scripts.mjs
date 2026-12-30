@@ -130,7 +130,9 @@ await this.effect.update({ "flags.${MODULE_ID}.lost": 0 });`,
 ];
 
 // Shown once per actor, on the first copy of the mutation (the power counts every copy as a level).
-const FIRST_COPY = `return this.actor?.items?.find(i => i.type === "mutation" && i.name === this.item?.name)?.id !== this.item?.id;`;
+// Copies are matched on the base name: the flow and grants rename copies ("Werebeast (Canine)",
+// "Chosen One (Sigmar)"), the same rule grant() uses to count levels.
+const FIRST_COPY = `const b = (n) => String(n ?? "").split("(")[0].trim(); return this.actor?.items?.find(i => i.type === "mutation" && b(i.name) === b(this.item?.name))?.id !== this.item?.id;`;
 
 /** Fright: post the Terror Test for this source at its rating (repeats that raised the rating have no button). */
 export const frightButton = () => ({ label: "Face your fright (Terror Test)", trigger: "manual", script: `await ${API}?.faceFright(this.actor, this.item);`,
